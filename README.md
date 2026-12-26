@@ -9,3 +9,5 @@ Telefonda oynanan sanal bitki oyunu. Tohum ek, sula, okşa, tozunu sil; çiçek 
 ## Çalıştırma
 
 Oyunun tamamı tek dosyada: `index.html`. Tarayıcıda açman yeterli; bahçen o tarayıcıda saklanır.
+
+**Oyna:** https://spaceemir.github.io/saksi-arkadasim/
