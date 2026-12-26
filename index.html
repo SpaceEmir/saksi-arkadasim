@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saksı Arkadaşım</title>
+<meta name="claude:search" content="Telefonda oynanan sanal bahçe oyunu. Tohum ekip hızlı büyüyen bitkilere bakarsın, çiçekleri satar ya da birleştirip garip bitkiler üretirsin. Bitkiyi okşayıp sular, tozunu siler, dileklerini yerine getirirsin; her çiçeğin kendi huyu, sesler ve büyüme albümü vardır; sanal bebek oyunlarını andırır.">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,500;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#f7c6a6; --wall2:#f4bb99; --ink:#3b2a3a; --soft:#7d6478; --paper:#fffaf2; --teal:#2a7f78;
+  --water:#3b9ae1; --sun:#f2a81d; --food:#a86b42; --heart:#e5577a; --bad:#d63f3f;
+  --display:"Grandstander",system-ui,sans-serif; --body:"Nunito Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+/* oda tüm ekranı kaplar: üstte ad ve konuşma balonu, ortada sahne, altta bakım paneli */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--wall) repeating-linear-gradient(90deg,var(--wall) 0 26px,var(--wall2) 26px 52px);
+  color:var(--ink);font-family:var(--body);font-weight:500;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.night{--wall:#8d6a8e;--wall2:#846284}
+main{height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;
+  padding-top:calc(env(safe-area-inset-top) + 10px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px}
+h1{font:800 24px/1.1 var(--display);background:var(--paper);border-radius:99px;padding:7px 16px;overflow-wrap:anywhere;box-shadow:0 3px 0 #0000001a}
+#age{font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 12px;white-space:nowrap}
+#age:empty{display:none}
+#say{position:relative;z-index:1;margin:12px 24px 0;background:var(--paper);border-radius:20px;padding:10px 16px;
+  font-size:15px;line-height:1.35;min-height:60px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 0 #0000001a}
+#say::after{content:"";position:absolute;left:50%;bottom:-7px;width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg);border-radius:3px}
+#scene{flex:1;min-height:200px;width:100%;display:block;overflow:visible;touch-action:manipulation}
+#pot{transition:transform .8s cubic-bezier(.34,1.3,.5,1)}
+.sway{transform-origin:180px 232px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.flake{animation:snow 6s linear infinite}
+@keyframes snow{from{transform:translateY(-30px)}to{transform:translateY(250px)}}
+.zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%,100%{opacity:.35;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
+.bug{cursor:pointer}
+.bug:focus-visible circle{stroke:var(--ink);stroke-width:2}
+.drop{animation:fall .8s ease-in forwards;opacity:0}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(100px);opacity:0}}
+.panel{position:relative;z-index:1;background:var(--paper);border-radius:28px 28px 0 0;
+  padding:14px 16px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:12px;box-shadow:0 -6px 20px #3b2a3a22}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;min-height:80px}
+.meter{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700}
+.ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),#eee3da 0);display:grid;place-items:center}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.ring svg{width:26px;height:26px;fill:var(--c)}
+.meter.low{color:var(--bad)}
+.meter.low .ring{--c:var(--bad);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:600 15px/1.15 var(--display);color:#fff;background:var(--c,var(--teal));border:0;border-radius:18px;
+  padding:9px 4px 8px;min-height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 5px 0 #0000002e}
+button svg{width:26px;height:26px;fill:#fff}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0000002e}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#note{font-size:11px;color:var(--soft);text-align:center;min-height:14px}
+.sheet{position:fixed;inset:0;background:#3b2a3a99;display:grid;place-items:center;padding:20px;z-index:2;overflow:auto}
+.sheet[hidden]{display:none}
+.card{background:var(--paper);border-radius:28px;padding:22px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.card h2{font:800 26px/1.15 var(--display);text-wrap:balance;text-align:center}
+.card p,.card li{font-size:15px;line-height:1.45}
+.card ul{padding-left:18px}
+input{font:700 18px var(--body);width:100%;padding:12px 14px;border:2px solid #d9c7bb;border-radius:14px;background:#fff;color:var(--ink)}
+.card button{font-size:18px;min-height:54px}
+.stage{position:relative;flex:1;min-height:210px;display:flex;flex-direction:column}
+.side{position:absolute;bottom:26px;display:flex;flex-direction:column;gap:10px;z-index:1}
+.side.l{left:12px}.side.r{right:12px}
+.side button{width:58px;min-height:58px;border-radius:50%;font-size:11px;padding:4px;gap:0;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #0000002e}
+.side button svg{fill:var(--c);width:24px;height:24px}
+.pills{display:flex;gap:6px;align-items:center}
+#coins{font:800 15px var(--display);background:var(--paper);border-radius:99px;padding:5px 12px 5px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#coins i,.coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid #d99a0b;vertical-align:-2px}
+.card h3{font:800 16px var(--display)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card .items button{min-height:74px;font-size:12px;background:#f3e9e1;color:var(--ink);box-shadow:none;border:3px solid transparent;border-radius:16px;gap:3px;padding:6px 2px}
+.card .items button.on{border-color:var(--teal);background:#dff1ee}
+.items svg{width:40px;height:30px;fill:initial}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;font-weight:700}
+.album svg{width:100%;height:52px}
+.task{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:14px;background:#f3e9e1;font-weight:700;font-size:15px}
+.task.ok{background:#dff1ee;color:#1d5f59}
+.menu-card{max-height:100%;overflow:auto}
+.visitor{cursor:pointer}
+.flap{animation:flap .35s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flap{50%{transform:scaleX(.45)}}
+.hover{animation:hover 2.6s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translate(0,0)}33%{transform:translate(-14px,10px)}66%{transform:translate(10px,-8px)}}
+.heart{animation:rise 1.2s ease-out forwards;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+#pot{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.drop,.heart{display:none}}
+
+.side{bottom:8px;gap:8px}
+.side button{width:52px;min-height:52px;font-size:10px}
+.side button svg{width:21px;height:21px}
+#mainBtn{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:-8px;min-height:44px;flex-direction:row;padding:8px 18px;--c:#d98a0b;z-index:2}
+#mainBtn[hidden],#bomb[hidden]{display:none}
+#say{min-height:52px;margin-top:10px}
+.garden{display:flex;justify-content:center;gap:6px;padding:8px 8px;position:relative;z-index:1}
+.chip{width:52px;height:52px;min-height:52px;border-radius:16px;background:var(--paper);color:var(--ink);padding:2px;position:relative;border:3px solid transparent;box-shadow:0 3px 0 #0000002e;gap:0}
+.chip svg{width:38px;height:38px;fill:initial}
+.chip.on{border-color:var(--teal);background:#dff1ee}
+.chip em{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:15px;color:var(--bad)}
+.chip .plus{font-size:26px;color:var(--soft)}
+.chip.locked{background:#fffaf299;font-size:14px}
+.chip small{font-size:10px}
+.panel{padding-top:10px;gap:8px}
+.meters{min-height:66px}
+.meters[hidden]{display:grid;visibility:hidden}
+.ring{width:46px;height:46px}
+.ring span{width:36px;height:36px}
+.ring svg{width:21px;height:21px}
+.actions button{min-height:56px;padding:6px 4px}
+.actions button svg{width:22px;height:22px}
+.items small,.album small{font-size:10px;font-weight:500;line-height:1.2;display:block}
+.card .items button:disabled{opacity:.4}
+.album{grid-template-columns:repeat(3,1fr);gap:10px 6px;align-items:start}
+.hint{text-align:center}
+#bomb{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:48px;flex-direction:row;padding:8px 20px;--c:#2f86cc}
+#hud #score{color:var(--heart)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#scene{touch-action:none}
+button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.actions button{touch-action:none}
+button small{display:block;font:500 10px var(--body);opacity:.85}
+.lean{transform-origin:180px 232px;transition:transform .15s}
+.boing{animation:boing .5s ease-out}
+@keyframes boing{35%{transform:scale(.92,1.14)}65%{transform:scale(1.06,.95)}}
+#eyes{transition:transform .1s}
+.dry,.note{cursor:pointer}
+.pourdrop{animation:pour .6s linear infinite}
+@keyframes pour{from{transform:translate(0,0)}to{transform:translate(-18px,110px);opacity:.2}}
+#pot .head{transition:opacity .7s;cursor:pointer}
+#pot.shy .head{opacity:.07}
+#pot.dance .sway{animation:dance .6s ease-in-out 4}
+@keyframes dance{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}
+.prey,.dust{cursor:grab}
+.fade{animation:fade 2.8s ease-in-out forwards;opacity:0}
+@keyframes fade{20%,70%{opacity:.85}100%{opacity:0}}
+.puff{animation:rise 1.8s ease-out forwards;opacity:0}
+.side button.off{opacity:.6}
+.mem{background:#f3e9e1;border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.mem p{line-height:1.25}
+.mem p small{display:block;font-size:11px;color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;text-align:center;font-size:10px;font-weight:700;line-height:1.25}
+.shots svg{width:100%;height:66px;background:var(--paper);border-radius:10px}
+.shots svg *{animation:none!important}
+.shots small{display:block;font-weight:500;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="title">Saksı Arkadaşım</h1><div class="pills"><div id="age"></div><div id="coins" aria-label="Paran"><i></i><b id="money">0</b></div></div></header>
+  <div id="say" role="status">Bahçen hazırlanıyor…</div>
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 360 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Pencereli odada saksı bitkisi">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sky1" offset="0" stop-color="#8fc9f0"/><stop id="sky2" offset="1" stop-color="#dff2fb"/></linearGradient>
+      <clipPath id="glass"><path d="M68 278V140C68 74 118 34 180 34S292 74 292 140V278Z"/></clipPath>
+    </defs>
+    <path d="M68 278V140C68 74 118 34 180 34S292 74 292 140V278Z" fill="url(#sky)"/>
+    <g id="heaven" clip-path="url(#glass)"></g>
+    <path d="M180 36V276M70 158H290" stroke="#fffaf2" stroke-width="6"/>
+    <path d="M68 278V140C68 74 118 34 180 34S292 74 292 140V278" fill="none" stroke="#fffaf2" stroke-width="14"/>
+    <path d="M34 30H92C86 110 82 190 52 214C70 236 74 256 78 278H34Z" fill="#2a7f78"/>
+    <path d="M326 30H268C274 110 278 190 308 214C290 236 286 256 282 278H326Z" fill="#2a7f78"/>
+    <path d="M46 44V276" stroke="#1f625d" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M62 44V276" stroke="#1f625d" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M314 44V276" stroke="#1f625d" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M298 44V276" stroke="#1f625d" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <rect x="35" y="208" width="30" height="11" rx="5" fill="#f2a81d"/><rect x="295" y="208" width="30" height="11" rx="5" fill="#f2a81d"/>
+    <rect x="22" y="22" width="316" height="10" rx="5" fill="#8a5236"/><circle cx="22" cy="27" r="9" fill="#8a5236"/><circle cx="338" cy="27" r="9" fill="#8a5236"/>
+    <g id="lights"></g>
+    <rect x="30" y="278" width="300" height="14" rx="7" fill="#c98a5a"/><rect x="42" y="290" width="276" height="7" rx="3" fill="#9c6240"/>
+    <rect x="-500" y="414" width="1360" height="60" fill="#b9774b"/><rect x="-500" y="414" width="1360" height="5" fill="#9c6240"/>
+    <ellipse cx="180" cy="424" rx="132" ry="11" fill="#e5577a"/><ellipse cx="180" cy="424" rx="104" ry="7" fill="#f7a8ba"/>
+    <path d="M132 396L118 424M228 396L242 424M180 396V424" stroke="#7a472e" stroke-width="10" stroke-linecap="round"/>
+    <rect x="102" y="386" width="156" height="14" rx="7" fill="#c98a5a"/>
+    <g id="pot" style="transform:translate(0px,86px)"></g>
+    <g id="visitor"></g>
+    <g id="prey"></g>
+    <g id="notes"></g>
+    <g id="fx" style="pointer-events:none"></g>
+  </svg>
+    <div class="side l">
+      <button type="button" id="bookBtn" disabled style="--c:#e5577a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1.5-2.500h5L16 6h4q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4" fill="#fffaf2"/></svg>Albüm</button>
+      <button type="button" id="soundBtn" style="--c:#2a7f78"></button>
+    </div>
+    <div class="side r">
+      <button type="button" id="taskBtn" disabled style="--c:#2a7f78"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 4.8 1.3 7L12 17.6 5.7 21 7 14 2 9.3l7-.8Z"/></svg>Görev</button>
+      <button type="button" id="crossBtn" disabled style="--c:#7a5bd0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5l6 10q1 3-2 3H6q-3 0-2-3l6-10V4H9Z"/></svg>Birleştir</button>
+      <button type="button" id="shopBtn" disabled style="--c:#d98a0b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="var(--c)" stroke-width="2"/></svg>Dükkân</button>
+    </div>
+    <button type="button" id="mainBtn" hidden></button>
+  </div>
+  <div class="garden" id="garden" aria-label="Bahçen"></div>
+  <div class="panel">
+    <div class="meters" id="meters" hidden></div>
+    <div class="actions">
+      <button type="button" id="water" disabled style="--c:#2f86cc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></svg><span>Sula<small>basılı tut</small></span></button>
+      <button type="button" id="sun" disabled style="--c:#d98a0b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>Işık ver<small>basılı tut</small></span></button>
+      <button type="button" id="feed" disabled style="--c:#8a5a3b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-2 4c4 3 5 6 5 9 0 4-3 5-8 5s-8-1-8-5c0-3 1-6 5-9Z"/></svg>Gübre ver</button>
+    </div>
+    <div id="note"></div>
+  </div>
+</main>
+
+<div class="sheet" id="menu" hidden><div class="card menu-card" id="menuCard"></div></div>
+
+<script>
+const HOUR = 3600e3;
+const STAGE_AT = [0, .25, 1, 2.25, 4];          // saat
+const STAGE_NAMES = ['Tohum','Filiz','Fidan','Tomurcuk','Çiçek'];
+const SPECIES = [
+  {name:'Ayçiçeği', bud:'#ff9f43', price:0,  sell:30},
+  {name:'Lale',     bud:'#e5484d', price:20, sell:55},
+  {name:'Papatya',  bud:'#f4efe6', price:10, sell:42},
+  {name:'Gül',      bud:'#e5577a', price:40, sell:95},
+  {name:'Konuşan Kaktüs', bud:'#ff7a9a', sell:160, mix:[0,1], power:'Fıkra anlatır'},
+  {name:'Gökkuşağı Çiçeği', bud:'#7be0c3', sell:170, mix:[0,2], power:'Hep güler'},
+  {name:'Canavar Kapan', bud:'#5fb53f', sell:220, mix:[0,3], power:'Dişlek ve obur'},
+  {name:'Hayalet Lale', bud:'#dfe4ff', sell:190, mix:[1,2], power:'Utangaç hayalet'},
+  {name:'Ateş Çiçeği', bud:'#ff6a2b', sell:240, mix:[1,3], power:'Sıcakkanlı'},
+  {name:'Buz Gülü', bud:'#8fd8ff', sell:210, mix:[2,3], power:'Serin ve havalı'}
+];
+const POT_PRICES = [0,0,0,80,160,300];
+const clamp = (v,a=0,b=100) => Math.max(a, Math.min(b, v));
+const rand = (seed,k) => { const x = Math.sin(seed*997 + k*13.37) * 43758.5453; return x - Math.floor(x); };
+const stageOf = p => STAGE_AT.reduce((s,h,i) => p.grow >= h ? i : s, 0);
+const $ = id => document.getElementById(id);
+function stamp(p, from, at){
+  for (let i = from + 1; i <= stageOf(p); i++) if (!p.reached?.[i]) p.reached = {...p.reached, [i]:at};
+}
+
+function newPlant(sp, name){
+  const t = Date.now();
+  return {sp, name:name || SPECIES[sp].name, seed:Math.floor(Math.random()*1e5), born:t, t, water:70, light:70, food:60,
+    health:100, grow:0, dry:0, dust:0, reached:{}, bugs:0, bugSlot:Math.floor(t/(HOUR/6)), dead:false};
+}
+function newState(){
+  return {v:2, savedAt:0, coins:20, pots:[null,null,null], sel:0, owned:[], album:[], best:0, seed:Math.floor(Math.random()*1e5)};
+}
+/* İlk sürümün tek bitkili kaydını bahçeye taşır; bitki aynı aşamada ve dinç başlar. */
+function migrate(d){
+  if (!d || d.v === 2) return d;
+  const s = newState();
+  ['coins','owned','pot','hat','glasses','neck','album','daily','streak','lastDone','lastPet','savedAt'].forEach(k => { if (d[k] !== undefined) s[k] = d[k]; });
+  if (!d.dead){
+    const old = [0,24,120,336,576].reduce((a,h,i) => d.grow >= h ? i : a, 0);
+    s.pots[0] = {...newPlant(d.flower || 0, d.name), born:d.born, grow:STAGE_AT[old], water:80, light:80, food:70};
+  }
+  return s;
+}
+
+/* Kayıtlı bitkiyi şu ana getirir. Aynı girdi hep aynı sonucu verir. */
+function simulate(stored, now){
+  if (!stored) return null;
+  const p = {...stored};
+  let t = p.t;
+  while (!p.dead && t < now){
+    const step = Math.min(now - t, HOUR/30), dt = step/HOUR;
+    p.water = clamp(p.water - 35*dt);
+    p.light = clamp(p.light - 20*dt);
+    p.food  = clamp(p.food - 10*dt);
+    const slot = Math.floor(t/(HOUR/6));
+    if (slot > p.bugSlot){
+      p.bugSlot = slot;
+      if (stageOf(p) > 0 && rand(p.seed,slot) < .12) p.bugs = Math.min(2, p.bugs + 1);
+      if (stageOf(p) > 0 && rand(p.seed,slot+5000) < .3) p.dry = Math.min(3, (p.dry||0) + 1);
+      if (stageOf(p) > 0 && rand(p.seed,slot+9000) < .35) p.dust = (p.dust||0) | (1 << Math.floor(rand(p.seed,slot+9500)*3));
+    }
+    let hurt = 0;
+    if (p.water < 15) hurt += p.water <= 0 ? 5 : 4;
+    if (p.light < 15) hurt += 1.5;
+    if (p.food < 10) hurt += .5;
+    hurt += .5*p.bugs;
+    p.health = clamp(hurt ? p.health - hurt*dt : p.health + 30*dt);
+    const was = stageOf(p);
+    if (p.health >= 50 && p.water >= 15 && p.light >= 15) p.grow += dt*(p.food >= 10 ? 1 : .6);
+    stamp(p, was, t + step);
+    t += step;
+    if (p.health <= 0) p.dead = true;
+  }
+  p.t = p.dead ? t : Math.max(now, p.t);
+  return p;
+}
+
+/* ---------- kayıt ---------- */
+const KEY = 'saksi-arkadasim';
+let stored = null, fresh = newState(), ready = false, ref = null, saving = false, dirty = false, flash = '', flashUntil = 0;
+function now(){
+  const s = {...(stored || fresh)};
+  s.pots = s.pots.map(p => simulate(p, Date.now()));
+  return s;
+}
+
+async function boot(){
+  let db = null, user = null;
+  try{
+    if (window.claude && window.claude.use) [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const id = db && user ? await user.id() : null;
+    if (id){
+      ref = db.doc('data/users/' + id + '/plant');
+      setTimeout(() => { if (!ready) $('say').textContent = 'Kayda ulaşılamıyor. İnternetini kontrol edip sayfayı yeniden aç.'; }, 10000);
+      ref.onSnapshot(snap => {
+        if (snap.exists){
+          const d = migrate(JSON.parse(JSON.stringify(snap.data())));
+          if (!stored || d.savedAt >= stored.savedAt) stored = d;
+        } else if (snap.metadata && snap.metadata.fromCache) return;
+        ready = true; render();
+      }, () => { $('say').textContent = 'Kayıt okunamadı. Sayfayı kapatıp yeniden aç.'; });
+      return;
+    }
+  }catch(e){ ref = null; }
+  try{ stored = migrate(JSON.parse(localStorage.getItem(KEY))); }catch(e){}
+  $('note').textContent = 'Bahçen yalnızca bu tarayıcıda saklanıyor.';
+  ready = true; render();
+}
+
+async function save(){
+  stored.savedAt = Date.now();
+  if (!ref){
+    try{ localStorage.setItem(KEY, JSON.stringify(stored)); }
+    catch(e){ $('note').textContent = 'Kaydedilemiyor: sayfayı kapatırsan bahçen kaybolur.'; }
+    return;
+  }
+  dirty = true;
+  if (saving) return;
+  saving = true;
+  while (dirty){
+    dirty = false;
+    try{ await ref.set(JSON.parse(JSON.stringify(stored))); $('note').textContent = ''; }
+    catch(e){ $('note').textContent = 'Son hamlen kaydedilemedi. İnternetini kontrol et.'; }
+  }
+  saving = false;
+}
+
+/* Her hamle buradan geçer: durumu şu ana getir, değiştir, kaydet, çiz. */
+function act(change){
+  if (!ready) return;
+  const s = now();
+  const msg = change(s, s.pots[s.sel]);
+  if (msg){ flash = msg; flashUntil = Date.now() + 3500; setTimeout(render, 3600); }
+  stored = s; save(); render();
+}
+
+/* ---------- sesler: dosya yok, hepsi tarayıcıda üretilir ---------- */
+const SOUND_KEY = 'saksi-ses';
+let muted = false, audio = null;
+try{ muted = localStorage.getItem(SOUND_KEY) === 'kapali'; }catch(e){}
+/* Telefon tarayıcıları sesi ancak bir dokunuştan sonra açar. */
+function unlock(){
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C || muted) return;
+  if (!audio) audio = new C();
+  if (audio.state !== 'running') audio.resume();
+}
+['pointerdown','pointerup','touchend','keydown'].forEach(n => addEventListener(n, unlock, true));
+function tone(freq, dur, {type='sine', vol=.18, to=freq, at=0, wobble=0}={}){
+  if (muted || !audio) return;
+  const t = audio.currentTime + at, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  if (wobble){
+    const l = audio.createOscillator(), d = audio.createGain();
+    l.frequency.value = wobble; d.gain.value = freq*.12; l.connect(d).connect(o.frequency); l.start(t); l.stop(t + dur);
+  }
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .02);
+}
+function hiss(dur, freq, vol=.12, at=0){
+  if (muted || !audio) return;
+  const n = Math.floor(audio.sampleRate*dur), buf = audio.createBuffer(1, n, audio.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) data[i] = (Math.random()*2 - 1) * Math.sin(Math.PI*i/n);
+  const src = audio.createBufferSource(), band = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buf; band.type = 'bandpass'; band.frequency.value = freq; g.gain.value = vol;
+  src.connect(band).connect(g).connect(audio.destination); src.start(audio.currentTime + at);
+}
+const melody = (list, step, opt) => list.forEach((f,i) => tone(f, step*1.6, {...opt, at:i*step}));
+const sfx = {
+  purr:   () => tone(170, .9, {type:'triangle', vol:.3, to:230, wobble:24}),
+  pip:    () => tone(520, .12, {to:760}),
+  giggle: () => [700,900,760,980,840,1100].forEach((f,i) => tone(f, .09, {type:'triangle', at:i*.085, to:f*1.25})),
+  drop:   () => { const f = 420 + Math.random()*380; tone(f, .09, {to:f*1.9, vol:.14}); hiss(.12, 2600, .05); },
+  warm:   v => tone(260 + v*4, .22, {type:'triangle', vol:.09, to:290 + v*4}),
+  munch:  () => [0,.14,.28].forEach(at => hiss(.09, 700, .5, at)),
+  pop:    () => tone(900, .12, {type:'square', vol:.09, to:180}),
+  rip:    () => hiss(.18, 1800, .4),
+  squeak: () => tone(1100 + Math.random()*500, .08, {vol:.07, to:1900}),
+  coin:   () => melody([988,1319], .08, {type:'square', vol:.07}),
+  sparkle:() => melody([784,988,1175,1568], .075, {type:'triangle', vol:.14}),
+  bad:    () => tone(240, .45, {type:'sawtooth', vol:.1, to:90}),
+  note:   i => tone([523,587,659,784][i % 4], .55, {type:'triangle', vol:.26}),
+  dance:  () => melody([523,659,784,659,880,784,659,1047], .22, {type:'triangle', vol:.15}),
+  boo:    () => tone(520, .9, {to:260, wobble:7}),
+  peek:   () => melody([440,880], .13, {vol:.16}),
+  flame:  () => hiss(.8, 500, .5),
+  ice:    () => melody([2093,1760,2349,1976,2637], .09, {vol:.07}),
+  chomp:  () => { hiss(.12, 500, .7); tone(150, .2, {type:'square', vol:.14, to:60}); tone(120, .35, {type:'sawtooth', vol:.12, at:.45, to:70, wobble:18}); },
+  joke:   () => [300,380,330,420,350].forEach((f,i) => tone(f, .08, {type:'square', vol:.06, at:i*.1})),
+  drum:   () => { hiss(.08, 900, .5); hiss(.08, 900, .5, .16); hiss(.35, 6000, .25, .32); }
+};
+function drawSound(){
+  const b = $('soundBtn');
+  b.classList.toggle('off', muted);
+  b.setAttribute('aria-pressed', !muted);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4Z"/>' +
+    `<path d="${muted ? 'M16 9l6 6M22 9l-6 6' : 'M16 8q4 4 0 8M19 5q7 7 0 14'}" stroke="var(--c)" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>` + (muted ? 'Sessiz' : 'Ses');
+}
+$('soundBtn').onclick = () => {
+  muted = !muted;
+  try{ localStorage.setItem(SOUND_KEY, muted ? 'kapali' : 'acik'); }catch(e){}
+  drawSound(); unlock(); sfx.pip();
+};
+drawSound();
+
+/* ---------- çizim ---------- */
+function mix(a,b,k){
+  const n = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+  const x = n(a), y = n(b);
+  return 'rgb(' + x.map((v,i) => Math.round(v + (y[i]-v)*k)).join(',') + ')';
+}
+
+function drawSky(){
+  const d = new Date(), h = d.getHours() + d.getMinutes()/60, winter = [11,0,1].includes(d.getMonth());
+  const night = h < 6 || h >= 20, dusk = !night && (h < 8 || h >= 17.5);
+  const c = night ? ['#1b1f4d','#4a4f8c'] : dusk ? ['#8a7cc4','#ffc08a'] : ['#6fbdf2','#d8f1ff'];
+  $('sky1').setAttribute('stop-color', c[0]); $('sky2').setAttribute('stop-color', c[1]);
+  document.body.classList.toggle('night', night);
+  const k = night ? ((h + 4) % 24)/10 : (h - 6)/14;
+  const x = 98 + 164*k, y = 128 - 56*Math.sin(Math.PI*clamp(k,0,1));
+  const cloud = (a,b) => `<path d="M${a} ${b}a12 12 0 0 1 20-8a15 15 0 0 1 27 3a10 10 0 0 1 2 19h-48a7 7 0 0 1-1-14Z" fill="#fff" opacity=".9"/>`;
+  let g = night
+    ? `<circle cx="${x}" cy="${y}" r="17" fill="#fff6c9"/><circle cx="${x+9}" cy="${y-6}" r="15" fill="${c[0]}"/>` +
+      [[95,120],[140,70],[215,62],[262,110],[120,185],[245,190],[205,130]].map(([a,b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#fff"/>`).join('')
+    : `<circle cx="${x}" cy="${y}" r="30" fill="#ffe27a" opacity=".45"/><circle cx="${x}" cy="${y}" r="20" fill="#ffd23f"/>` + cloud(92,104) + cloud(214,190);
+  const [back, front] = winter ? (night ? ['#8f9bc9','#b9c3e6'] : ['#dbe9f6','#ffffff']) : (night ? ['#2c5560','#3d6e68'] : ['#8fd08a','#5fb56b']);
+  g += `<path d="M60 246Q120 196 186 236T300 222V290H60Z" fill="${back}"/>`;
+  g += `<path d="M96 244l13-36 13 36ZM244 240l11-32 11 32Z" fill="${night ? '#24404a' : '#3f8a6b'}"/>`;
+  g += `<path d="M60 262Q150 232 214 258T300 254V290H60Z" fill="${front}"/>`;
+  if (winter) for (let i = 0; i < 16; i++)
+    g += `<circle class="flake" style="animation-delay:-${(i*1.7)%6}s" cx="${74 + (i*47)%214}" cy="44" r="${2 + i%2}" fill="#fff"/>`;
+  put('heaven', g);
+  const colors = ['#ffd23f','#ff7a9a','#7be0c3','#8fc7ff'];
+  let lights = '<path d="M-10 6Q45 26 90 8T180 10T270 8T370 6" fill="none" stroke="#5b4356" stroke-width="2"/>';
+  [[20,15],[52,17],[90,9],[125,16],[160,15],[200,6],[235,3],[270,9],[305,17],[340,14]].forEach(([a,b],i) => {
+    const col = colors[i%4];
+    if (night) lights += `<circle cx="${a}" cy="${b+6}" r="12" fill="${col}" opacity=".3"/>`;
+    lights += `<ellipse cx="${a}" cy="${b+6}" rx="4" ry="6" fill="${col}"/>`;
+  });
+  put('lights', lights);
+}
+
+function leaf(x,y,side,size,angle,light,dark){
+  const l = size, w = size*.5;
+  return `<g transform="translate(${x} ${y}) scale(${side} 1) rotate(${angle})">` +
+    `<path d="M0 0C${l*.2} ${-w} ${l*.75} ${-w} ${l} 0Z" fill="${light}"/>` +
+    `<path d="M0 0C${l*.2} ${w} ${l*.75} ${w} ${l} 0Z" fill="${dark}"/>` +
+    `<path d="M0 0Q${l*.45} -3 ${l*.82} 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g>`;
+}
+
+function mood(p){
+  const h = new Date().getHours();
+  if (p.dead) return 'dead';
+  if (p.water < 20) return 'thirsty';
+  if (p.health < 50 || p.bugs || p.water > 90) return 'sad';
+  if (h >= 22 || h < 7) return 'sleep';
+  return p.health > 80 ? 'happy' : 'ok';
+}
+
+function face(m){
+  const ink = '#3b2a3a';
+  const s = `stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  const eye = x => `<g class="blink"><ellipse cx="${x}" cy="265" rx="7" ry="8.5" fill="${ink}"/><circle cx="${x+2.5}" cy="261.5" r="2.8" fill="#fff"/><circle cx="${x-2}" cy="268.5" r="1.4" fill="#fff"/></g>`;
+  let eyes = eye(160) + eye(200);
+  if (m === 'happy') eyes = `<path d="M152 268q8 -11 16 0M192 268q8 -11 16 0" ${s}/>`;
+  if (m === 'sleep') eyes = `<path d="M152 264q8 8 16 0M192 264q8 8 16 0" ${s}/>`;
+  if (m === 'dead') eyes = `<path d="M155 260l10 10M165 260l-10 10M195 260l10 10M205 260l-10 10" ${s}/>`;
+  const mouth = {happy:`<path d="M170 273h20q-2 13 -10 13t-10 -13Z" fill="${ink}"/><path d="M174 282q6 -5 12 0q-6 6 -12 0Z" fill="#ff7a9a"/>`,
+    ok:`<path d="M172 275q8 8 16 0" ${s}/>`, sad:`<path d="M171 281q9 -9 18 0" ${s}/>`,
+    thirsty:`<ellipse cx="180" cy="279" rx="6" ry="7.5" fill="${ink}"/>`,
+    sleep:`<circle cx="180" cy="278" r="3.5" fill="${ink}"/>`, dead:`<path d="M170 280h20" ${s}/>`}[m];
+  const cheeks = m === 'dead' ? '' : '<ellipse cx="144" cy="277" rx="10" ry="6" fill="#ff7a9a" opacity=".55"/><ellipse cx="216" cy="277" rx="10" ry="6" fill="#ff7a9a" opacity=".55"/>';
+  const tear = m === 'sad' || m === 'thirsty' ? '<path d="M208 271q8 11 0 14q-8 -3 0 -14Z" fill="#5cb8f5"/>' : '';
+  const zz = m === 'sleep' ? '<g class="zz" fill="#fffaf2" style="font:800 20px Grandstander,sans-serif"><text x="250" y="230">z</text><text x="264" y="212" font-size="26">z</text></g>' : '';
+  return `<g id="eyes">${eyes}</g>` + mouth + cheeks + tear + zz;
+}
+
+const POTS = {mavi:['#fff1dc','#e9cfae','#4f7fe0'], pembe:['#ffc2d1','#f09db3','#e5577a'], nane:['#c9f2df','#9fdcc0','#2a9d7f'],
+  mor:['#d9c8ff','#b7a0ee','#7a5bd0'], altin:['#ffd76a','#e8b437','#c98a0b']};
+const bow = c => `<path d="M180 293l-18-9v18ZM180 293l18-9v18Z" fill="${c}"/><circle cx="180" cy="293" r="5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+const ITEMS = {
+  'pembe':{slot:'pot',name:'Pembe saksı',price:30}, 'nane':{slot:'pot',name:'Nane saksı',price:30},
+  'mor':{slot:'pot',name:'Mor saksı',price:40}, 'altin':{slot:'pot',name:'Altın saksı',price:200},
+  'noel':{slot:'hat',name:'Yılbaşı şapkası',price:25,art:'<g transform="translate(132 230) rotate(-22)"><path d="M-22 0Q-12 -40 24 -36Q10 -30 20 0Z" fill="#d63f3f"/><rect x="-25" y="-5" width="48" height="11" rx="5" fill="#fff"/><circle cx="26" cy="-35" r="7" fill="#fff"/></g>'},
+  'parti':{slot:'hat',name:'Parti şapkası',price:45,art:'<g transform="translate(132 230) rotate(-20)"><path d="M-18 0L0 -44L18 0Z" fill="#7a5bd0"/><path d="M-11 -17L7 -27M-15 -7L14 -14" stroke="#ffd23f" stroke-width="5"/><circle cy="-45" r="6" fill="#ff7a9a"/></g>'},
+  'tac':{slot:'hat',name:'Taç',price:150,art:'<g transform="translate(134 229) rotate(-18)"><path d="M-22 0V-28L-11 -15L0 -34L11 -15L22 -28V0Z" fill="#ffd23f" stroke="#d99a0b" stroke-width="2.500" stroke-linejoin="round"/><circle cy="-8" r="4" fill="#e5484d"/></g>'},
+  'gozluk':{slot:'glasses',name:'Güneş gözlüğü',price:35,art:'<path d="M141 254h36v8q-2 9-18 9t-18-9ZM183 254h36v8q-2 9-18 9t-18-9Z" fill="#2a2140"/><path d="M175 259q5-4 10 0" stroke="#2a2140" stroke-width="4" fill="none"/><path d="M147 261l10-2M189 261l10-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'},
+  'fiyonk':{slot:'neck',name:'Kırmızı papyon',price:20,art:bow('#e5484d')},
+  'papyon':{slot:'neck',name:'Mor papyon',price:20,art:bow('#7a5bd0')}
+};
+
+function bloom(kind, wilt, dead, gone=0){
+  const col = (a,b='#a98f36') => dead ? '#9a7b4f' : mix(a,b,wilt);
+  const ring = (n,rx,ry,cy,fill,off) => Array.from({length:n}, (_,i) => `<ellipse cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${i*360/n + off})"/>`).join('');
+  if (kind === 4) return `<path d="M-14 8h-8q-10 0-10-12v-6M14 -2h8q10 0 10-12v-4" stroke="#4cab57" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="-17" y="-34" width="34" height="78" rx="17" fill="#4cab57"/><g transform="translate(0 -36)">${ring(5,6,9,-8,'#ff7a9a',0)}<circle r="4" fill="#ffd23f"/></g><circle cx="-7" cy="-10" r="3.500" fill="#3b2a3a"/><circle cx="7" cy="-10" r="3.500" fill="#3b2a3a"/><ellipse cy="3" rx="5" ry="4" fill="#3b2a3a"/>`;
+  if (kind === 5) return ['#e5484d','#ff9f43','#ffd23f','#6fcb5c','#3b9ae1','#5b6ee1','#9b6ee1','#ff7ab8'].map((c,i) => `<ellipse cy="-24" rx="11" ry="20" fill="${col(c)}" transform="rotate(${i*45})"/>`).join('') + `<circle r="15" fill="#fff"/><path d="M-7 1q7 8 14 0" stroke="#3b2a3a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-5" r="2.500" fill="#3b2a3a"/><circle cx="5" cy="-5" r="2.500" fill="#3b2a3a"/>`;
+  if (kind === 6) return `<path d="M-4 6Q-44 -2 -34 -40Q-6 -30 0 4Z" fill="${col('#5fb53f')}"/><path d="M4 6Q44 -2 34 -40Q6 -30 0 4Z" fill="${col('#4a9e33')}"/><path d="M-6 0Q-34 -8 -29 -32Q-10 -22 0 2ZM6 0Q34 -8 29 -32Q10 -22 0 2Z" fill="${col('#d63f55')}"/><path d="M-34 -40l10 -3l-3 9l10 0l-5 8l9 3l-6 7M34 -40l-10 -3l3 9l-10 0l5 8l-9 3l6 7" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  if (kind === 7) return `<g opacity=".92"><path d="M-30 -30Q-32 10 -18 10l6 -7l6 7l6 -7l6 7l6 -7l6 7Q32 10 30 -30L14 -18L0 -46L-14 -18Z" fill="${col('#e4e8ff','#bdb59a')}"/><ellipse cx="-9" cy="-14" rx="4" ry="6" fill="#3b2a3a"/><ellipse cx="9" cy="-14" rx="4" ry="6" fill="#3b2a3a"/><ellipse cy="-1" rx="4" ry="5" fill="#3b2a3a"/></g>`;
+  if (kind === 8) return `<path d="M0 -50Q10 -30 24 -38Q22 -20 36 -16Q40 16 0 18Q-40 16 -36 -16Q-22 -20 -24 -38Q-10 -30 0 -50Z" fill="${col('#e5391f')}"/><path d="M0 -34Q8 -18 20 -20Q28 10 0 12Q-28 10 -20 -20Q-8 -18 0 -34Z" fill="${col('#ff8a1f')}"/><path d="M0 -18Q16 2 0 9Q-16 2 0 -18Z" fill="${col('#ffe14d')}"/>`;
+  if (kind === 9) return ring(6,17,17,-18,col('#5ab8ee'),0) + ring(5,13,13,-11,col('#a9e2ff'),36) + `<circle r="12" fill="${col('#5ab8ee')}"/><path d="M0 -10v20M-9 -5l18 10M-9 5l18 -10" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>`;
+  if (kind === 1) return `<path d="M-30 -40Q-34 8 0 8Q34 8 30 -40L14 -22L0 -46L-14 -22Z" fill="${col('#e5484d')}"/><path d="M0 -46Q-22 -16 0 8Q22 -16 0 -46Z" fill="${col('#ff6f6f')}"/>`;
+  if (kind === 2) return Array.from({length:16 - gone}, (_,i) => `<ellipse cy="-26" rx="6" ry="20" fill="${col('#ffffff','#cdbf94')}" transform="rotate(${(i + gone)*22.5})"/>`).join('') + `<circle r="15" fill="${col('#ffd23f')}"/><circle cx="-4" cy="-4" r="4" fill="#fff" opacity=".4"/>`;
+  if (kind === 3) return ring(6,17,17,-18,col('#d63f66'),0) + ring(5,13,13,-11,col('#f06a8c'),36) + `<circle r="12" fill="${col('#d63f66')}"/><path d="M-6 2a7 7 0 1 1 9 4a4 4 0 1 1 -3-7" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" fill="none" stroke-linecap="round"/>`;
+  return ring(12,8.5,19,-27,col('#f59a23'),15) + ring(12,8.5,17,-23,col('#ffd23f'),0) + `<circle r="19" fill="#7a4a2a"/><circle r="12" fill="#5e361d"/>` +
+    [[-7,-9],[4,-11],[11,-2],[7,9],[-4,11],[-11,2],[0,0]].map(([a,b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#c98a5a"/>`).join('');
+}
+
+
+
+/* Boy, aşamalar arasında da sürekli uzar. */
+function between(values, grow){
+  for (let i = 1; i < STAGE_AT.length; i++)
+    if (grow < STAGE_AT[i]) return values[i-1] + (values[i]-values[i-1]) * (grow - STAGE_AT[i-1]) / (STAGE_AT[i] - STAGE_AT[i-1]);
+  return values[values.length-1];
+}
+const cm = p => (1 + Math.min(p.grow, 4)*10).toFixed(1).replace('.', ',');
+
+function cactus(p, stage, wilt){
+  const green = p.dead ? '#8b7052' : mix('#4cab57', '#a98f36', wilt), k = between([.2,.45,.65,.85,1], p.grow);
+  const ink = '#3b2a3a';
+  let g = `<g transform="translate(180 232) scale(${k}) translate(-180 -232)">` +
+    `<path d="M154 178h-14q-16 0-16-18v-14" stroke="${green}" stroke-width="18" fill="none" stroke-linecap="round"/>` +
+    `<path d="M206 164h14q16 0 16-18v-12" stroke="${green}" stroke-width="18" fill="none" stroke-linecap="round"/>` +
+    `<rect x="152" y="108" width="56" height="128" rx="28" fill="${green}"/>` +
+    [[163,132],[196,126],[170,206],[193,214],[160,188],[199,190]].map(([a,b]) => `<path d="M${a} ${b}l-4-5M${a} ${b}l4-5M${a} ${b}v-6" stroke="#fff6c9" stroke-width="2"/>`).join('');
+  if (stage >= 3) g += `<g transform="translate(180 106)">${[0,72,144,216,288].map(a => `<ellipse cy="-9" rx="7" ry="10" fill="#ff7a9a" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffd23f"/></g>`;
+  if (stage === 4 && !p.dead) g += `<circle cx="169" cy="150" r="4.5" fill="${ink}"/><circle cx="191" cy="150" r="4.5" fill="${ink}"/><ellipse cx="180" cy="166" rx="8" ry="6" fill="${ink}"/>`;
+  return g + '</g>';
+}
+
+function drawPlant(p, s){ put('pot', plantSvg(p, s)); }
+function plantSvg(p, s){
+  const [body, shade, rim] = POTS[s.pot] || POTS.mavi;
+  let g = '<rect x="96" y="60" width="168" height="248" fill="transparent"/><ellipse cx="180" cy="301" rx="66" ry="7" fill="#000" opacity=".16"/>';
+  g += `<ellipse cx="180" cy="228" rx="55" ry="10" fill="${mix('#c29a6e','#53341f',p ? p.water/100 : .3)}"/>`;
+  let f = '', leaves = [];
+  if (p){
+    const stage = stageOf(p);
+    const wilt = p.dead ? 1 : clamp(Math.max((60 - p.health)/60, (25 - p.water)/30), 0, .9);
+    const light = p.dead ? '#a88c66' : mix('#6fcb5c', '#d1b650', wilt);
+    const dark  = p.dead ? '#8b7052' : mix('#3f9e4d', '#a98f36', wilt);
+    if (stage === 0){
+      f += `<ellipse cx="180" cy="221" rx="13" ry="10" fill="${p.dead ? '#6b5a47' : p.sp > 3 ? '#b78cff' : '#e8b866'}"/><ellipse cx="176" cy="218" rx="4" ry="3" fill="#fff" opacity=".5"/>`;
+      if (!p.dead) f += leaf(180,212,1,Math.round(between([10,30,30,30,30], p.grow)),-60,light,dark);
+    } else if (p.sp === 4){
+      f += stage === 4 ? `<g class="head">${cactus(p, stage, wilt)}</g>` : cactus(p, stage, wilt);
+      const k = between([.2,.45,.65,.85,1], p.grow);
+      leaves = [[166,190],[195,142],[182,214]].map(([x,y]) => [180 + (x-180)*k, 232 + (y-232)*k]);
+    } else {
+      const len = Math.round(between([20,34,80,125,142], p.grow));
+      const ls = 1 + (len/[20,34,80,125,142][stage] - 1)*.4;
+      const bend = wilt*len*.55, topX = 180 + bend, topY = 232 - len*(1 - wilt*.35), cx = 180, cy = 232 - len*.75;
+      const at = k => [(1-k)*(1-k)*180 + 2*(1-k)*k*cx + k*k*topX, (1-k)*(1-k)*232 + 2*(1-k)*k*cy + k*k*topY];
+      const stem = `M180 232Q${cx} ${cy} ${topX} ${topY}`;
+      f += `<path d="${stem}" stroke="${dark}" stroke-width="${4 + stage}" fill="none" stroke-linecap="round"/><path d="${stem}" stroke="${light}" stroke-width="${1 + stage*.5}" fill="none" stroke-linecap="round"/>`;
+      const rows = [null, [[1,30]], [[.45,50],[.8,40]], [[.3,60],[.55,52],[.8,38]], [[.27,62],[.5,54],[.72,40]]][stage];
+      rows.forEach(([k,size]) => { const [x,y] = at(k); [-1,1].forEach(side => { f += leaf(x,y,side,Math.round(size*ls), -24 + wilt*80, light, dark); leaves.push([x + side*size*ls*.6, y - size*ls*.2]); }); });
+      if (leaves.length) leaves = [leaves[0], leaves[leaves.length-1], leaves.length > 2 ? leaves[Math.floor(leaves.length/2)] : [topX, topY]];
+      if (stage === 2 || stage === 3) f += leaf(topX,topY,1,20,-75,light,dark) + leaf(topX,topY,-1,20,-75,light,dark);
+      if (stage === 3) f += `<g transform="translate(${topX} ${topY}) rotate(${wilt*110})"><path d="M0 -36C18 -24 18 0 0 2C-18 0 -18 -24 0 -36Z" fill="${p.dead ? '#8b7355' : SPECIES[p.sp].bud}"/><path d="M-16 -16Q-12 4 0 4Q12 4 16 -16Q8 -4 0 -12Q-8 -4 -16 -16Z" fill="${dark}"/></g>`;
+      if (stage === 4) f += `<g transform="translate(${topX} ${topY}) rotate(${wilt*110}) scale(${p.sp === 6 ? 1.5 : 1})"><g class="head"><circle cy="-12" r="44" fill="transparent"/>${bloom(p.sp, wilt, p.dead, plucked*2)}</g></g>`;
+    }
+    if (!p.dead) leaves.forEach(([x,y],i) => {
+      if (!(p.dust & (1 << i))) return;
+      f += `<g class="dust" role="button" tabindex="0" aria-label="Tozlu yaprağı sil" data-d="${i}" transform="translate(${x} ${y})"><circle r="23" fill="transparent"/><g style="opacity:${rubbing(i)}">` +
+        [[-11,2,10],[1,-4,12],[12,3,9],[-1,6,10]].map(([a,b,r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#d9d2c5" opacity=".72"/>`).join('') +
+        [[-12,-2],[-3,-7],[6,-2],[13,5],[-6,7],[3,9]].map(([a,b]) => `<circle cx="${a}" cy="${b}" r="1.500" fill="#998c7a"/>`).join('') + '</g></g>';
+    });
+    g += p.dead ? f : `<g class="lean"><g class="sway">${f}</g></g>`;
+  }
+  g += `<path d="M118 238H242L230 290Q228 301 215 301H145Q132 301 130 290Z" fill="${body}"/>` +
+       `<path d="M225 244H242L230 290Q228 301 215 301H208Q220 296 222 284Z" fill="${shade}"/>` +
+       `<rect x="112" y="228" width="136" height="20" rx="10" fill="${rim}"/>` +
+       '<rect x="122" y="232" width="44" height="5" rx="2.5" fill="#fff" opacity=".45"/>' +
+       face(p ? mood(p) : 'ok') + (ITEMS[s.hat]?.art || '') + (ITEMS[s.glasses]?.art || '') + (ITEMS[s.neck]?.art || '');
+  const spots = [[148,206],[214,196]];
+  for (let i = 0; p && i < p.bugs && !p.dead; i++){
+    const [x,y] = spots[i];
+    g += `<g class="bug" role="button" tabindex="0" aria-label="Böceği temizle" transform="translate(${x} ${y})"><circle r="20" fill="#fff" fill-opacity=".65"/><path d="M-12 -6l24 12M-12 6l24-12M-13 0h26" stroke="#3b2a3a" stroke-width="2" stroke-linecap="round"/><ellipse rx="9" ry="10" fill="#e5484d"/><circle cy="-11" r="5.5" fill="#3b2a3a"/></g>`;
+  }
+  const dryAt = [[146,184],[214,170],[140,226]];
+  for (let i = 0; p && i < (p.dry||0) && !p.dead; i++){
+    const [x,y] = dryAt[i];
+    g += `<g class="dry" role="button" tabindex="0" aria-label="Sararmış yaprağı kopar" transform="translate(${x} ${y})"><circle r="20" fill="#fff" fill-opacity=".5"/>${leaf(-14,4,1,32,-12,'#e3b23c','#a8752a')}</g>`;
+  }
+  return g;
+}
+
+const cache = {};
+/* Aynı içeriği yeniden yazma: animasyonlar baştan başlamasın. */
+function put(id, html){ if (cache[id] !== html){ cache[id] = html; $(id).innerHTML = html; } }
+
+/* ---------- görevler ---------- */
+const dayKey = (offset=0) => { const d = new Date(Date.now() + offset*24*HOUR); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; };
+function daily(s){
+  s.daily = s.daily && s.daily.d === dayKey() ? {...s.daily} : {d:dayKey()};
+  for (const k of ['water','pet','wish','done']) s.daily[k] = s.daily[k] || 0;
+  return s.daily;
+}
+function reward(s){
+  const d = daily(s);
+  if (d.done || !d.water || !d.pet || d.wish < 3) return '';
+  d.done = 1;
+  s.streak = s.lastDone === dayKey(-1) ? (s.streak||0) + 1 : 1;
+  s.lastDone = dayKey();
+  const prize = 30 + Math.min(s.streak, 6)*10;
+  s.coins += prize;
+  return `Bugünün görevleri tamam! +${prize} para`;
+}
+
+/* ---------- ekran ---------- */
+const left = hours => { const m = Math.max(1, Math.ceil(hours*60)); return m < 60 ? `${m} dk` : `${Math.floor(m/60)} sa ${m%60} dk`; };
+const need = p => !p ? '' : p.dead ? '✕' : p.water < 25 ? '💧' : p.bugs ? '🐞' : p.light < 25 ? '☀' : p.health < 50 ? '!' : stageOf(p) === 4 ? '★' : '';
+
+function line(p){
+  if (!p) return 'Bu saksı boş. Bir tohum ek!';
+  if (p.dead) return `${p.name} soldu. Saksıyı boşaltıp yeniden ek.`;
+  if (p.water < 20) return 'Çok susadım! Toprağım kurudu.';
+  if (p.bugs) return 'Üstümde böcek var. Dokunup temizler misin?';
+  if (p.light < 25) return 'Işık istiyorum!';
+  if (p.food < 15) return 'Acıktım, biraz gübre iyi gelir.';
+  if (p.health < 50) return 'Kendimi iyi hissetmiyorum. İhtiyaçlarımı karşıla, toparlanırım.';
+  if ([3,5,6,7].includes(p.dust)) return 'Yapraklarım tozlandı. Parmağınla siler misin?';
+  const stage = stageOf(p);
+  if (stage === 4) return p.sp === 6 && Date.now() - (p.treat || 0) <= SNACK ? 'Gırk... Tokum. Birazdan yine acıkırım.' : HINTS[p.sp];
+  return `${STAGE_NAMES[stage+1]} olmama ${left(STAGE_AT[stage+1] - p.grow)} kaldı.`;
+}
+
+const mini = sp => `<svg viewBox="-50 -52 100 100" aria-hidden="true">${bloom(sp,0,false)}</svg>`;
+function chipArt(p){
+  if (!p) return '<span class="plus">+</span>';
+  const st = stageOf(p);
+  if (p.dead) return '<svg viewBox="0 0 40 40"><path d="M20 36V20Q22 10 32 14" stroke="#8b7052" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+  if (st === 4) return mini(p.sp);
+  if (st === 0) return '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="28" rx="9" ry="7" fill="#e8b866"/></svg>';
+  return `<svg viewBox="0 0 40 40"><path d="M20 36V${30-st*6}" stroke="#3f9e4d" stroke-width="4" stroke-linecap="round"/><path d="M20 24Q6 24 6 12Q20 12 20 24ZM20 24Q34 24 34 12Q20 12 20 24Z" fill="#6fcb5c"/>${st === 3 ? `<ellipse cx="20" cy="10" rx="6" ry="9" fill="${SPECIES[p.sp].bud}"/>` : ''}</svg>`;
+}
+
+/* Yeni açan türleri albüme yazar. */
+function discover(s){
+  const found = s.pots.find(p => p && !p.dead && stageOf(p) === 4 && !s.album.includes(p.sp));
+  if (!found) return false;
+  s.album = [...s.album, found.sp]; s.coins += 30;
+  sfx.sparkle();
+  flash = `Yeni keşif: ${SPECIES[found.sp].name}! +30 para`; flashUntil = Date.now() + 5000;
+  return true;
+}
+
+function render(){
+  drawSky();
+  if (!ready) return;
+  const s = now();
+  if (discover(s)){ stored = s; save(); }
+  const p = s.pots[s.sel], alive = !!p && !p.dead;
+  $('title').textContent = p ? p.name : 'Boş saksı';
+  $('age').textContent = p ? `${STAGE_NAMES[stageOf(p)]} · ${cm(p)} cm` : '';
+  $('money').textContent = s.coins;
+  const urgent = alive && (p.water < 20 || p.bugs || p.health < 50);
+  if (wish && (wish.sel !== s.sel || !alive)) endWish(5000);
+  $('say').textContent = Date.now() < flashUntil ? flash : wish && !urgent ? WISHES[wish.type] : line(p);
+  ['water','sun','feed'].forEach(id => $(id).disabled = !alive);
+  ['taskBtn','crossBtn','shopBtn','bookBtn'].forEach(id => $(id).disabled = false);
+  const main = $('mainBtn');
+  main.hidden = !(!p || p.dead || stageOf(p) === 4);
+  main.textContent = !p ? 'Tohum ek' : p.dead ? 'Saksıyı boşalt' : `Çiçeği sat (+${SPECIES[p.sp].sell})`;
+  $('meters').hidden = !p;
+  if (p) put('meters', [
+    ['Su',p.water,p.water<25,'--water','<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/>'],
+    ['Işık',p.light,p.light<25,'--sun','<circle cx="12" cy="12" r="6"/>'],
+    ['Gübre',p.food,p.food<15,'--food','<path d="M7 3h10l-2 4c4 3 5 6 5 9 0 4-3 5-8 5s-8-1-8-5c0-3 1-6 5-9Z"/>'],
+    ['Sağlık',p.health,p.health<50,'--heart','<path d="M12 21C5 16 2 12 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5C22 12 19 16 12 21Z"/>']]
+    .map(([n,v,low,c,icon]) => `<div class="meter${low?' low':''}"><div class="ring" style="--c:var(${c});--v:${Math.round(v)}"><span><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span></div>${n} %${Math.round(v)}</div>`).join(''));
+  put('garden', POT_PRICES.map((price,i) => {
+    if (i >= s.pots.length) return `<button type="button" class="chip locked" data-buy="${i}" aria-label="Yeni saksı, ${price} para">🔒<small>${price}</small></button>`;
+    const q = s.pots[i];
+    return `<button type="button" class="chip${i === s.sel ? ' on' : ''}" data-pot="${i}" aria-label="${i+1}. saksı: ${q ? q.name : 'boş'}">${chipArt(q)}<em>${need(q)}</em></button>`;
+  }).join(''));
+  if (shown !== s.sel + ':' + (p ? p.born : '')){ shown = s.sel + ':' + (p ? p.born : ''); stopQuirks(); }
+  drawPlant(p, s);
+  visitor(s);
+  if (!catching) prey(s);
+}
+
+/* ---------- bakım ve bahçe ---------- */
+const fx = html => { $('fx').innerHTML = html; };
+let shown = '';
+function care(change){ act((s,p) => p && !p.dead ? change(p,s) : ''); }
+
+$('feed').onclick = () => care((p,s) => {
+  if (p.food >= 70){ p.health = clamp(p.health - 15); sfx.bad(); return 'Fazla gübre köklerimi yaktı!'; }
+  sfx.munch(); p.food = clamp(p.food + 40); return grant('feed', p, s) || 'Gübre için teşekkürler.';
+});
+$('mainBtn').onclick = () => {
+  const s = now(), p = s.pots[s.sel];
+  if (!p) return openMenu('seed');
+  act(s => {
+    const q = s.pots[s.sel];
+    if (!q) return '';
+    if (!q.dead && stageOf(q) < 4) return '';
+    remember(s, q); s.pots[s.sel] = null;
+    if (q.dead) return 'Saksı boşaldı.';
+    s.coins += SPECIES[q.sp].sell; sfx.coin();
+    return `${q.name} satıldı! +${SPECIES[q.sp].sell} para`;
+  });
+};
+$('garden').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  flashUntil = 0;
+  if (b.dataset.pot !== undefined) act(s => { s.sel = +b.dataset.pot; return ''; });
+  else act(s => {
+    const price = POT_PRICES[s.pots.length];
+    if (s.coins < price) return `Yeni saksı için ${price - s.coins} para daha lazım.`;
+    s.coins -= price; s.pots = [...s.pots, null]; s.sel = s.pots.length - 1;
+    return 'Bahçen büyüdü!';
+  });
+});
+
+const SWEET = ['Hihi!','Seni çok seviyorum!','Yanımda olman ne güzel.','Bir daha yap!','Yaprağım gıdıklandı.'];
+const CACTUS = ['Dikkat et, batarım!','Kaktüs balona ne demiş? "Gel sarılalım."','Bugün çöl gibi hissediyorum.','Komşu saksı horluyor, söyle ona.','Ben sulanmadan da havalıyım.'];
+const WISHES = {
+  love:'Beni okşar mısın? Parmağını üstümde gezdir.',
+  tickle:'Gıdıkla beni! Hızlıca 5 kere dokun.',
+  song:'Bana şarkı söyle! Uçan 4 notaya dokun.',
+  water:'Canım su çekti. Sula düğmesini basılı tut, yeşilde bırak.',
+  sun:'Güneşlenmek istiyorum. Işık düğmesini basılı tut, yeşilde bırak.',
+  feed:'Acıkmaya başladım. Biraz gübre verir misin?',
+  wipe:'Toz oldum. Yapraklarımı parmağınla siler misin?'
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function sparkle(){
+  fx([[132,250],[228,240],[150,190],[215,180],[180,150]].map(([x,y],i) => `<path class="heart" style="animation-delay:${i*.08}s" d="M${x} ${y+60}l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4Z" fill="#ffd23f" stroke="#e8920b"/>`).join(''));
+}
+function boing(){
+  const el = $('pot').querySelector('.lean');
+  if (!el) return;
+  el.classList.remove('boing'); void el.getBoundingClientRect(); el.classList.add('boing');
+}
+/* Büyüme sıçraması: ekranda hemen görünür. */
+function spurt(p, hours){ const was = stageOf(p); p.grow = Math.min(STAGE_AT[4], p.grow + hours); stamp(p, was, Date.now()); }
+
+/* ---------- dilekler ---------- */
+let wish = null, nextWish = Date.now() + 4000, lastWish = '';
+function endWish(wait){ wish = null; nextWish = Date.now() + wait; $('notes').innerHTML = ''; }
+function newWish(){
+  if (!ready || wish || pouring || menu || document.hidden || Date.now() < nextWish || Date.now() < flashUntil + 800) return;   // huyunu gösterirken lafı kesme
+  const s = now(), p = s.pots[s.sel];
+  if (!p || p.dead) return;
+  let pool = ['love','tickle','song'];
+  if (p.water < 60) pool.push('water','water');
+  if (p.light < 60) pool.push('sun','sun');
+  if (p.food < 50) pool.push('feed','feed');
+  if (p.dust) pool.push('wipe','wipe');
+  pool = pool.filter(t => t !== lastWish);
+  lastWish = pool[Math.floor(Math.random()*pool.length)];
+  wish = {type:lastWish, sel:s.sel, count:0};
+  flashUntil = 0;
+  if (wish.type === 'song') $('notes').innerHTML = [[78,190],[268,150],[96,96],[250,250]].map(([x,y],i) =>
+    `<g transform="translate(${x} ${y})"><g class="hover" style="animation-delay:-${i*.6}s"><g class="note" data-i="${i}" role="button" tabindex="0" aria-label="Nota"><circle r="24" fill="#fffaf2"/><ellipse cx="-4" cy="9" rx="7" ry="5.5" fill="#7a5bd0"/><path d="M2 9V-12q10 2 10 10" stroke="#7a5bd0" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></g></g>`).join('');
+  render();
+}
+/* Dilek tutulduysa ödülünü verir; verdiği mesajı döndürür. */
+function grant(type, p, s){
+  if (!wish || wish.type !== type || wish.sel !== s.sel) return '';
+  const before = +cm(p).replace(',', '.');
+  spurt(p, .07); s.coins += 3; daily(s).wish++;
+  const up = (+cm(p).replace(',', '.') - before).toFixed(1).replace('.', ',');
+  endWish(15000 + Math.random()*15000);
+  setTimeout(() => { sparkle(); boing(); sfx.sparkle(); }, 30);
+  return reward(s) || (up === '0,0' ? 'Dileğim oldu! +3 para' : `Dileğim oldu! ${up} cm uzadım, +3 para`);
+}
+setInterval(newWish, 1000);
+
+function sing(e){
+  const n = e.target.closest('.note');
+  if (!n || !wish) return;
+  e.preventDefault();
+  sfx.note(+n.dataset.i);
+  n.parentNode.parentNode.remove();
+  if (++wish.count >= 4) care((p,s) => grant('song', p, s));
+}
+$('notes').addEventListener('pointerdown', sing);
+$('notes').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') sing(e); });
+
+/* ---------- her türün kendine has huyu (çiçek açınca) ---------- */
+const HINTS = [
+  'Çiçek açtım! Başıma dokun, sana çekirdek vereyim.',
+  'Çiçek açtım! Başıma dokun, dans edeyim.',
+  'Çiçek açtım! Başıma dokun, falına bakayım.',
+  'Çiçek açtım! Başıma dokun, mis gibi kokayım.',
+  'Selam! Ben konuşan kaktüsüm. Dokun, fıkra anlatayım.',
+  'Başıma dokun, sana gökkuşağı yapayım!',
+  'Acıktım! Sineği tutup ağzıma sürükle.',
+  'Şşt... Beni okşama, utanırım.',
+  'Başıma dokun da ateşimi gör!',
+  'Başıma dokun, sana kar yağdırayım.'];
+const JOKES = [
+  ['Kaktüs balona ne demiş?', 'Gel bir sarılalım!'],
+  ['Toprak yağmura ne demiş?', 'Devam edersen adım çamura çıkacak!'],
+  ['Limon doktora neden gitmiş?', 'Kendini ekşi hissediyormuş.'],
+  ['En komik sebze hangisi?', 'Şakalgam!'],
+  ['Saksı çiçeğe ne demiş?', 'Sensiz içim toprak dolu.']];
+const SNACK = 10*60e3;               // ödüllü huylar arasındaki bekleme
+let plucked = 0, joke = 0, quirkTimers = [];
+const later = (ms, fn) => quirkTimers.push(setTimeout(fn, ms));
+function tell(text, ms=3500){ flash = text; flashUntil = Date.now() + ms; $('say').textContent = text; later(ms + 100, render); }
+function stopQuirks(){
+  quirkTimers.forEach(clearTimeout); quirkTimers = []; plucked = 0;
+  $('pot').classList.remove('shy','dance'); fx('');
+}
+function bloomed(){
+  const p = now().pots[(stored || fresh).sel];
+  return p && !p.dead && stageOf(p) === 4 ? p : null;
+}
+/* Başın sahnedeki yeri (viewBox koordinatı). */
+function headAt(){
+  const el = $('pot').querySelector('.head');
+  if (!el) return [180, 180];
+  const r = el.getBoundingClientRect(), pt = new DOMPoint(r.left + r.width/2, r.top + r.height/2).matrixTransform($('scene').getScreenCTM().inverse());
+  return [pt.x, pt.y];
+}
+const scatter = (n, make) => Array.from({length:n}, (_,i) => make(i)).join('');
+function hide(){
+  if ($('pot').classList.contains('shy')) return;
+  $('pot').classList.add('shy'); sfx.boo(); tell('Utandım! Bakma...', 2600);
+  later(2700, () => { $('pot').classList.remove('shy'); sfx.peek(); tell('Ce-ee!', 1600); });
+}
+function quirk(){
+  const p = bloomed();
+  if (!p) return;
+  const [x,y] = headAt(), ready = Date.now() - (p.treat || 0) > SNACK;
+  if (p.sp === 0){
+    if (!ready){ sfx.pip(); return tell('Çekirdeklerim bitti, birazdan yine gel.'); }
+    fx(scatter(9, i => `<ellipse class="drop" style="animation-delay:${i*.07}s" cx="${x - 40 + i*10}" cy="${y + (i%3)*8}" rx="4" ry="7" fill="#4a3426"/>`));
+    sfx.drum(); care((q,s) => { q.treat = Date.now(); s.coins += 3; return 'Al bakalım, taze çekirdek! +3 para'; });
+  } else if (p.sp === 1){
+    $('pot').classList.remove('dance'); void $('pot').getBoundingClientRect(); $('pot').classList.add('dance');
+    sfx.dance(); tell('La la la! Bu şarkıya bayılırım.', 2600); later(2500, () => $('pot').classList.remove('dance'));
+  } else if (p.sp === 2){
+    plucked++; sfx.pip();
+    fx(`<g class="drop"><ellipse cx="${x + (plucked%2 ? -30 : 30)}" cy="${y}" rx="6" ry="17" fill="#fff" stroke="#d9cdb5" transform="rotate(${plucked*47} ${x + (plucked%2 ? -30 : 30)} ${y})"/></g>`);
+    if (plucked < 7) tell(plucked%2 ? 'Seviyor...' : 'Sevmiyor...');
+    else { plucked = 0; sfx.sparkle(); happyHearts(); tell('SEVİYOR! Ben demiştim.'); }
+    render();
+  } else if (p.sp === 3){
+    fx(scatter(7, i => `<circle class="puff" style="animation-delay:${i*.14}s" cx="${x - 45 + i*15}" cy="${y + 20 - (i%2)*16}" r="${8 + i%3*3}" fill="#ff9dbb" opacity=".7"/>`));
+    sfx.peek(); tell('Mmm... Mis gibi kokuyorum, değil mi?');
+  } else if (p.sp === 4){
+    const [ask, answer] = JOKES[joke++ % JOKES.length];
+    quirkTimers.forEach(clearTimeout); quirkTimers = [];
+    sfx.joke(); tell(ask, 3000);
+    later(2800, () => { sfx.drum(); boing(); tell(answer); });
+  } else if (p.sp === 5){
+    fx(`<g class="fade" fill="none" stroke-width="9">${['#e5484d','#ff9f43','#ffd23f','#6fcb5c','#3b9ae1','#9b6ee1'].map((c,i) => `<path d="M${62 + i*9} 230A${118 - i*9} ${118 - i*9} 0 0 1 ${298 - i*9} 230" stroke="${c}"/>`).join('')}</g>`);
+    sfx.giggle(); tell('Hahaha! Gökkuşağım nasıl?');
+  } else if (p.sp === 6){
+    sfx.chomp(); boing(); tell(ready ? 'Gırk! Parmağın değil, sinek isterim.' : 'Gurk... Tokum. Birazdan yine sinek getir.');
+  } else if (p.sp === 7){
+    hide();
+  } else if (p.sp === 8){
+    fx(scatter(9, i => `<path class="puff" style="animation-delay:${i*.08}s" d="M${x - 40 + i*10} ${y - 10 - (i%3)*10}q10 14 0 22q-10-8 0-22" fill="${i%2 ? '#ff8a1f' : '#ffd23f'}"/>`));
+    sfx.flame();
+    if (ready) care((q) => { q.treat = Date.now(); q.light = clamp(q.light + 15); return 'Kendi ışığımı yaktım! Işık +15'; });
+    else tell('Ateş gibiyim, dikkat et!');
+  } else {
+    fx(scatter(12, i => `<circle class="drop" style="animation-delay:${i*.09}s" cx="${x - 60 + i*11}" cy="${y - 50 + (i*17)%40}" r="${2.500 + i%3}" fill="#fff" stroke="#8fd8ff"/>`));
+    sfx.ice(); tell('Brrr! Serinledin mi?');
+  }
+}
+
+/* Canavar Kapan'ın avı: sineği ağzına sürükle. */
+let catching = null;
+function prey(s){
+  const p = s.pots[s.sel];
+  const show = p && !p.dead && p.sp === 6 && stageOf(p) === 4 && Date.now() - (p.treat || 0) > SNACK;
+  if (!show) return put('prey', '');
+  put('prey', '<g class="prey" role="button" tabindex="0" aria-label="Sineği Canavar Kapan\'a yedir" transform="translate(94 244)"><g class="hover"><circle r="26" fill="#fff" fill-opacity=".55"/><g class="flap"><ellipse cx="-8" cy="-7" rx="10" ry="6" fill="#cfe9ff" transform="rotate(30 -8 -7)"/><ellipse cx="8" cy="-7" rx="10" ry="6" fill="#cfe9ff" transform="rotate(-30 8 -7)"/></g><ellipse rx="7" ry="10" fill="#3b2a3a"/><circle cx="-3" cy="-6" r="2.500" fill="#e5484d"/><circle cx="3" cy="-6" r="2.500" fill="#e5484d"/></g></g>');
+}
+function feedPlant(){
+  sfx.chomp(); boing(); put('prey', '');
+  care((q,s) => { q.treat = Date.now(); q.food = clamp(q.food + 25); s.coins += 3; return 'Hamm! Gurk... Çok lezzetliydi. +3 para'; });
+}
+$('prey').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.prey');
+  if (!g) return;
+  e.preventDefault(); catching = g; sfx.squeak();
+});
+addEventListener('pointermove', e => {
+  if (!catching) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform($('scene').getScreenCTM().inverse());
+  catching.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+});
+function drop(e){
+  if (!catching) return;
+  const g = catching, head = $('pot').querySelector('.head'); catching = null;
+  if (head && e.type === 'pointerup'){
+    const r = head.getBoundingClientRect();
+    if (Math.hypot(e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2) < Math.max(45, r.width*.6)) return feedPlant();
+  }
+  g.setAttribute('transform', 'translate(94 244)');
+}
+addEventListener('pointerup', drop);
+addEventListener('pointercancel', drop);
+$('prey').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); feedPlant(); } });
+
+/* ---------- toz silme: lekenin üstünde parmağını sürt ---------- */
+const RUB = 110;                     // bir lekeyi silmek için gereken yol (piksel)
+let rubbed = {}, lastSqueak = 0;
+const rubbing = i => Math.max(0, 1 - (rubbed[i] || 0)/RUB).toFixed(2);
+function wipe(el, distance){
+  const i = +el.dataset.d;
+  rubbed[i] = (rubbed[i] || 0) + Math.min(distance, 30);
+  el.lastElementChild.style.opacity = rubbing(i);
+  if (Date.now() - lastSqueak > 110){ lastSqueak = Date.now(); sfx.squeak(); }
+  if (rubbed[i] < RUB) return;
+  delete rubbed[i];
+  const [x,y] = (() => { const r = el.getBoundingClientRect(), pt = new DOMPoint(r.left + r.width/2, r.top + r.height/2).matrixTransform($('scene').getScreenCTM().inverse()); return [pt.x, pt.y]; })();
+  fx(`<path class="heart" d="M${x} ${y-16}l5 12l12 5l-12 5l-5 12l-5-12l-12-5l12-5Z" fill="#fff" stroke="#8fd8ff" stroke-width="2"/>`);
+  sfx.coin();
+  care((p,s) => {
+    p.dust = (p.dust||0) & ~(1 << i); s.coins += 1;
+    const done = p.dust ? '' : ' Pırıl pırıl oldum!';
+    if (!p.dust) spurt(p, .03);
+    return grant('wipe', p, s) || reward(s) || `Toz gitti! +1 para.${done}`;
+  });
+}
+
+/* ---------- dokunma: okşa, gıdıkla, temizle ---------- */
+let touch = null, taps = [];
+function happyHearts(){
+  fx([132,180,228].map((x,i) => `<path class="heart" style="animation-delay:${i*.15}s" d="M${x} 300c-16-11-14-24-6-24q5 0 6 6q1-6 6-6c8 0 10 13-6 24Z" fill="#e5577a"/>`).join(''));
+}
+function love(){
+  happyHearts(); boing(); sfx.purr();
+  care((p,s) => {
+    daily(s).pet = 1;
+    const lines = p.sp === 4 && stageOf(p) === 4 ? CACTUS : SWEET;
+    return grant('love', p, s) || reward(s) || lines[Math.floor(Math.random()*lines.length)];
+  });
+  if (bloomed()?.sp === 7) hide();
+}
+function tickle(){
+  taps = [...taps.filter(t => Date.now() - t < 2500), Date.now()];
+  boing();
+  if (taps.length < 5) sfx.pip();
+  else {
+    taps = []; happyHearts(); sfx.giggle();
+    care((p,s) => { daily(s).pet = 1; return grant('tickle', p, s) || reward(s) || 'Hahaha, yeter! Gıdıklanıyorum!'; });
+  }
+}
+function clean(target){
+  if (target.closest('.bug')){ sfx.pop(); care((p,s) => { p.bugs = Math.max(0, p.bugs - 1); s.coins += 3; return 'Böcek gitti! +3 para'; }); return true; }
+  if (target.closest('.dry')){
+    sfx.rip();
+    care((p,s) => { p.dry = Math.max(0, (p.dry||0) - 1); spurt(p, .04); s.coins += 2; return 'Oh, hafifledim! +2 para'; });
+    fx(`<g class="drop">${leaf(160,230,1,34,20,'#e3b23c','#a8752a')}</g>`); boing();
+    return true;
+  }
+  return false;
+}
+function follow(e){
+  const box = $('scene').getBoundingClientRect();
+  const dx = clamp((e.clientX - box.left - box.width/2)/(box.width/2), -1, 1);
+  const stem = $('pot').querySelector('.lean'), eyes = document.getElementById('eyes');
+  if (stem && !calm) stem.style.transform = `rotate(${dx*9}deg)`;
+  if (eyes) eyes.style.transform = `translate(${dx*5}px,0)`;
+}
+function release(){
+  const stem = $('pot').querySelector('.lean'), eyes = document.getElementById('eyes');
+  if (stem) stem.style.transform = '';
+  if (eyes) eyes.style.transform = '';
+  touch = null;
+}
+$('pot').addEventListener('pointerdown', e => {
+  const p = now().pots[(stored || fresh).sel];
+  if (!p || p.dead) return;
+  e.preventDefault();
+  if (clean(e.target)) return;
+  const dusty = !!e.target.closest('.dust');
+  touch = {x:e.clientX, y:e.clientY, far:0, stroke:0, loved:false, dusty, head:!!e.target.closest('.head')};
+  if (!dusty) follow(e);
+});
+addEventListener('pointermove', e => {
+  if (!touch) return;
+  const step = Math.hypot(e.clientX - touch.x, e.clientY - touch.y);
+  touch.far += step; touch.x = e.clientX; touch.y = e.clientY;
+  const spot = document.elementFromPoint(e.clientX, e.clientY)?.closest('.dust');
+  if (spot){ touch.dusty = true; return wipe(spot, step); }     // silerken bitki eğilmesin
+  if (touch.dusty) return;
+  follow(e); touch.stroke += step;
+  if (!touch.loved && touch.stroke > 150){ touch.loved = true; love(); }
+});
+addEventListener('pointerup', () => { if (touch){ const tap = touch.far < 12, head = touch.head, dusty = touch.dusty; release(); if (tap){ if (dusty) tell('Parmağını tozun üstünde sürterek sil.'); else if (head && bloomed() && wish?.type !== 'tickle') { boing(); quirk(); } else tickle(); } } });
+addEventListener('pointercancel', release);
+$('pot').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  const spot = e.target.closest('.dust');
+  if (spot) return wipe(spot, 30);
+  if (!clean(e.target)){ love(); quirk(); }
+});
+
+/* ---------- basılı tutarak sulama ve ışık ---------- */
+let pouring = null;
+function pourStart(field){
+  if (!ready || pouring) return;
+  const s = now(), p = s.pots[s.sel];
+  if (!p || p.dead) return;
+  fx('');
+  pouring = {field, from:p[field], v:p[field], sel:s.sel, last:Date.now()};
+  pouring.timer = setInterval(pourStep, 40);
+  pourStep();
+}
+function pourStep(){
+  const g = pouring, t = Date.now();
+  g.v = Math.min(100, g.v + 28*(t - g.last)/1000); g.last = t;
+  const water = g.field === 'water', good = g.v >= 65 && g.v <= 95;
+  if (water){ if (t - (g.heard||0) > 90){ g.heard = t; sfx.drop(); } }
+  else if (t - (g.heard||0) > 180){ g.heard = t; sfx.warm(g.v); }
+  const tool = water
+    ? '<g transform="translate(262 168) rotate(-28)"><rect x="-26" y="-18" width="52" height="42" rx="10" fill="#3b9ae1"/><path d="M-24 4L-62 -16" stroke="#3b9ae1" stroke-width="10" stroke-linecap="round"/><ellipse cx="-66" cy="-18" rx="6" ry="12" fill="#2a7fc4"/><path d="M26 -8q22 2 14 20q-4 10-14 8M-14 -18q14-20 28 0" stroke="#2a7fc4" stroke-width="6" fill="none"/></g>' +
+      [0,1,2,3,4,5,6].map(i => `<path class="pourdrop" style="animation-delay:-${i*.09}s" d="M${200 - i*4} ${164 + i*5}q7 11 0 15q-7-4 0-15" fill="#3b9ae1"/>`).join('')
+    : '<circle cx="268" cy="150" r="46" fill="#ffe27a" opacity=".45"/><circle cx="268" cy="150" r="28" fill="#ffd23f"/><path d="M240 180L150 310L215 318Z" fill="#ffe27a" opacity=".55"/>';
+  const y = v => 372 - v*1.6;
+  fx(`${tool}<rect x="36" y="${y(100)-6}" width="30" height="172" rx="15" fill="#fffaf2"/><rect x="42" y="${y(95)}" width="18" height="${y(65)-y(95)}" fill="#8ed28a"/>` +
+     `<rect x="42" y="${y(g.v)}" width="18" height="${y(0)-y(g.v)}" rx="4" fill="${water ? '#3b9ae1' : '#f2a81d'}" opacity=".75"/><path d="M36 ${y(g.v)}h30" stroke="#3b2a3a" stroke-width="3"/>`);
+  $('say').textContent = g.v > 95 ? 'Yeter yeter, bırak!' : good ? 'Tam şimdi bırak!' : water ? 'Glu glu... devam!' : 'Isınıyorum... devam!';
+  if (g.v >= 100) pourStop();
+}
+function pourStop(){
+  const g = pouring;
+  if (!g) return;
+  clearInterval(g.timer); pouring = null; fx('');
+  const water = g.field === 'water';
+  act(s => {
+    const p = s.pots[g.sel];
+    if (!p || p.dead) return '';
+    p[g.field] = Math.max(p[g.field], g.v);
+    if (g.v > 95){ sfx.bad(); p.health = clamp(p.health - (water ? 8 : 4)); return water ? 'Taştı! Köklerim boğuldu.' : 'Gözlerim kamaştı, fazla ışık!'; }
+    if (water && g.v - g.from > 8) daily(s).water = 1;
+    if (g.v < 65) return water ? 'Az geldi. Basılı tut, yeşilde bırak.' : 'Biraz daha ışık! Basılı tut.';
+    if (g.v - g.from > 15){ spurt(p, .03); setTimeout(() => { sparkle(); boing(); }, 30); }
+    return grant(water ? 'water' : 'sun', p, s) || reward(s) || 'Tam kıvamında!';
+  });
+}
+[['water','water'],['sun','light']].forEach(([id,field]) => {
+  $(id).addEventListener('pointerdown', e => { e.preventDefault(); pourStart(field); });
+  $(id).addEventListener('contextmenu', e => e.preventDefault());
+  $(id).addEventListener('click', e => { if (e.detail === 0){ pourStart(field); setTimeout(pourStop, 1200); } });
+});
+addEventListener('pointerup', pourStop);
+addEventListener('pointercancel', pourStop);
+
+const slotNow = () => Math.floor(Date.now()/(HOUR/12));
+function visitor(s){
+  const slot = slotNow(), night = document.body.classList.contains('night');
+  if (s.seen === slot || rand(s.seed || 1, slot) > .5) return put('visitor', '');
+  const art = night ? '<circle r="15" fill="#fff59a" opacity=".35"/><circle r="6" fill="#fff59a"/>'
+    : '<g class="flap"><path d="M0 0C-8-22-30-18-24-4C-28 8-12 18 0 4ZM0 0C8-22 30-18 24-4C28 8 12 18 0 4Z" fill="#ff7a9a"/></g><rect x="-2.5" y="-10" width="5" height="22" rx="2.5" fill="#3b2a3a"/>';
+  put('visitor', `<g transform="translate(270 108)" data-slot="${slot}"><g class="hover"><g class="visitor" role="button" tabindex="0" aria-label="Ziyaretçiye dokun, para kazan"><circle r="30" fill="transparent"/>${art}</g></g></g>`);
+}
+function greet(e){
+  if (!e.target.closest('.visitor')) return;
+  e.preventDefault();
+  sfx.coin();
+  act(s => { s.seen = slotNow(); s.coins += 5; return 'Bir ziyaretçimiz vardı! +5 para'; });
+}
+$('visitor').addEventListener('click', greet);
+$('visitor').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') greet(e); });
+
+/* ---------- büyüme albümü ---------- */
+const when = t => { const d = new Date(t); return `${d.toLocaleDateString('tr-TR', {day:'numeric', month:'long'})} ${d.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'})}`; };
+function shot(sp, stage, s){
+  const p = {sp, grow:STAGE_AT[stage], dead:false, health:100, water:70, light:70, food:60, bugs:0, dry:0, dust:0};
+  return `<svg viewBox="100 55 160 252" aria-hidden="true">${plantSvg(p, s).replace(' id="eyes"', '')}</svg>`;
+}
+/* Saksıdan ayrılan bitkinin anısı kalır. */
+function remember(s, p){
+  s.book = [{name:p.name, sp:p.sp, born:p.born, reached:p.reached || {}, stage:stageOf(p), end:p.dead ? 'soldu' : 'satıldı'}, ...(s.book || [])].slice(0, 12);
+}
+function memory(p, s){
+  const stage = p.end ? p.stage : stageOf(p);
+  const shots = STAGE_NAMES.map((name,i) => i <= stage
+    ? `<div>${shot(p.sp, i, s)}${name}<small>${i === 0 ? when(p.born) : p.reached?.[i] ? when(p.reached[i]) : ''}</small></div>`
+    : `<div><svg viewBox="0 0 40 66"><text x="20" y="42" text-anchor="middle" font-size="24" fill="#9c8798">?</text></svg>${name}</div>`).join('');
+  const state = p.end || (p.dead ? 'soldu' : 'bahçende');
+  return `<div class="mem"><p><b>${p.name.replace(/</g, '&lt;')}</b> · ${SPECIES[p.sp].name}<small>🎂 Doğum günü: ${when(p.born)} · ${state}</small></p><div class="shots">${shots}</div></div>`;
+}
+
+/* ---------- menüler ---------- */
+let menu = null, picks = [];
+const closeBtn = '<button type="button" data-close>Kapat</button>';
+function openMenu(kind, note){
+  if (!ready) return;
+  const s = now(), card = $('menuCard');
+  if (menu !== kind){ picks = []; }
+  menu = kind;
+  const say = note ? `<p class="hint">${note}</p>` : '';
+  if (kind === 'seed'){
+    card.innerHTML = `<h2>Tohum ek</h2>${say}<input id="pname" maxlength="16" placeholder="Ad ver (istersen)" aria-label="Bitkinin adı" autocomplete="off">
+      <div class="items">${SPECIES.slice(0,4).map((sp,i) => `<button type="button" data-seed="${i}">${mini(i)}<span>${sp.name}</span><span>${sp.price ? `<i class="coin"></i> ${sp.price}` : 'Bedava'}</span><small>satış ${sp.sell}</small></button>`).join('')}</div>
+      <p>Garip bitkiler dükkânda satılmaz. İki çiçeği <b>birleştirerek</b> elde edilir.</p>${closeBtn}`;
+  } else if (kind === 'book'){
+    const all = [...s.pots.filter(Boolean), ...(s.book || [])];
+    card.innerHTML = `<h2>Büyüme albümü</h2>${all.length ? all.map(p => memory(p, s)).join('') : '<p class="hint">Henüz anı yok. Bir tohum ek!</p>'}${closeBtn}`;
+  } else if (kind === 'task'){
+    const d = daily(s), streak = s.lastDone === dayKey() || s.lastDone === dayKey(-1) ? s.streak : 0;
+    const row = (ok,text,side) => `<div class="task${ok?' ok':''}"><span>${text}</span><span>${ok?'✓':side}</span></div>`;
+    card.innerHTML = `<h2>Bugünün görevleri</h2>${row(d.water,'Bir bitkini sula','0/1')}${row(d.pet,'Saksıya dokunup sev','0/1')}${row(d.wish>=3,'Bitkinin 3 dileğini yap',d.wish+'/3')}
+      <p>${d.done ? 'Hepsi tamam, yarın yine gel!' : 'Üçünü bitir, büyük ödülü al.'} Üst üste gün: <b>${streak||0}</b></p>${closeBtn}`;
+  } else if (kind === 'cross'){
+    const ripe = s.pots.map((p,i) => ({p,i})).filter(({p}) => p && !p.dead && stageOf(p) === 4 && p.sp < 4);
+    const chosen = picks.map(i => s.pots[i]).filter(Boolean);
+    let result = 'İki farklı normal çiçek seç.';
+    if (chosen.length === 2){
+      const sp = hybrid(chosen[0].sp, chosen[1].sp);
+      result = sp < 0 ? 'İkisi aynı tür, farklı iki çiçek seç.' : s.album.includes(sp) ? `Sonuç: <b>${SPECIES[sp].name}</b>` : 'Sonuç: <b>??? (yeni bir tür)</b>';
+    }
+    card.innerHTML = `<h2>Çiçek birleştir</h2>${say}
+      ${ripe.length < 2 ? '<p>Çiçek açmış iki farklı normal bitkin olmalı. Bir de boş saksı gerekiyor.</p>' : ''}
+      <div class="items">${ripe.map(({p,i}) => `<button type="button" data-pick="${i}" class="${picks.includes(i)?'on':''}" aria-pressed="${picks.includes(i)}">${mini(p.sp)}<span>${p.name}</span></button>`).join('')}</div>
+      <p>${result}</p><button type="button" data-cross ${chosen.length === 2 && hybrid(chosen[0].sp, chosen[1].sp) >= 0 ? '' : 'disabled'}>Birleştir</button>${closeBtn}`;
+  } else {
+    const preview = (id,it) => it.slot === 'pot'
+      ? `<svg viewBox="108 222 144 84"><path d="M118 238H242L230 290Q228 301 215 301H145Q132 301 130 290Z" fill="${POTS[id][0]}"/><rect x="112" y="228" width="136" height="20" rx="10" fill="${POTS[id][2]}"/></svg>`
+      : `<svg viewBox="${it.slot === 'hat' ? '100 180 70 55' : it.slot === 'glasses' ? '136 246 88 40' : '156 278 48 30'}">${it.art}</svg>`;
+    const cards = Object.entries(ITEMS).map(([id,it]) => {
+      const on = s[it.slot] === id, has = s.owned.includes(id);
+      return `<button type="button" data-item="${id}" class="${on?'on':''}">${preview(id,it)}<span>${it.name}</span><span>${on ? 'Çıkar' : has ? 'Tak' : `<i class="coin"></i> ${it.price}`}</span></button>`;
+    }).join('');
+    const album = SPECIES.map((sp,i) => s.album.includes(i)
+      ? `<div>${mini(i)}${sp.name}${sp.power ? `<small>${sp.power}</small>` : ''}</div>`
+      : `<div><svg viewBox="-50 -52 100 100"><circle r="34" fill="#eee3da"/><text y="12" text-anchor="middle" font-size="36" fill="#9c8798">?</text></svg>${sp.mix ? `<small>${SPECIES[sp.mix[0]].name} + ${SPECIES[sp.mix[1]].name}</small>` : 'Gizli'}</div>`).join('');
+    card.innerHTML = `<h2>Dükkân</h2><p class="hint"><i class="coin"></i> <b>${s.coins}</b> paran var</p>${say}<div class="items">${cards}</div>
+      <h3>Tür koleksiyonu (${s.album.length}/${SPECIES.length})</h3><div class="album">${album}</div>${closeBtn}`;
+  }
+  $('menu').hidden = false;
+}
+const hybrid = (a,b) => SPECIES.findIndex(sp => sp.mix && sp.mix.includes(a) && sp.mix.includes(b) && a !== b);
+function closeMenu(){ $('menu').hidden = true; menu = null; picks = []; }
+$('taskBtn').onclick = () => openMenu('task');
+$('bookBtn').onclick = () => openMenu('book');
+$('shopBtn').onclick = () => openMenu('shop');
+$('crossBtn').onclick = () => openMenu('cross');
+$('menu').addEventListener('click', e => {
+  if (e.target === $('menu') || e.target.closest('[data-close]')) return closeMenu();
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (b.dataset.seed !== undefined){
+    const sp = +b.dataset.seed, name = $('pname').value.trim(), s = now();
+    if (s.coins < SPECIES[sp].price) return openMenu('seed', `${SPECIES[sp].name} için ${SPECIES[sp].price - s.coins} para daha lazım.`);
+    closeMenu();
+    act(s => {
+      if (s.pots[s.sel]) return '';
+      s.coins -= SPECIES[sp].price; s.pots[s.sel] = newPlant(sp, name); sfx.pop();
+      return `${SPECIES[sp].name} tohumu ekildi. 15 dakikaya filizlenir!`;
+    });
+  } else if (b.dataset.pick !== undefined){
+    const i = +b.dataset.pick;
+    picks = picks.includes(i) ? picks.filter(x => x !== i) : [...picks, i].slice(-2);
+    openMenu('cross');
+  } else if (b.dataset.cross !== undefined){
+    const s = now(), empty = s.pots.indexOf(null);
+    if (empty < 0) return openMenu('cross', 'Boş saksın yok. Bir çiçek sat ya da yeni saksı al.');
+    const [a,c] = picks;
+    closeMenu();
+    act(s => {
+      const pa = s.pots[a], pb = s.pots[c];
+      if (!pa || !pb || s.pots[empty]) return '';
+      const sp = hybrid(pa.sp, pb.sp);
+      if (sp < 0) return '';
+      pa.grow = pb.grow = STAGE_AT[2];          // anne ve baba çiçeklerini verir, fidana döner
+      s.pots[empty] = newPlant(sp); s.sel = empty;
+      return 'Mor renkli, garip bir tohum oluştu...';
+    });
+  } else if (b.dataset.item){
+    const id = b.dataset.item, it = ITEMS[id];
+    let note = '';
+    act(s => {
+      if (!s.owned.includes(id)){
+        if (s.coins < it.price){ note = `${it.name} için ${it.price - s.coins} para daha lazım.`; return ''; }
+        s.coins -= it.price; s.owned = [...s.owned, id]; s[it.slot] = id;
+      } else s[it.slot] = s[it.slot] === id ? null : id;
+      return '';
+    });
+    openMenu('shop', note);
+  }
+});
+
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+setInterval(() => { if (!document.hidden && !pouring) render(); }, 5000);
+drawSky();
+boot();
+</script>
+</body>
+</html>
